@@ -3,31 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riboku ナビ再編プロトタイプ</title>
+<title>Riboku ナビ再編プロトタイプ（下部タブ版）</title>
 </head>
 <body style="margin:0;background:#e9e3d3;padding:18px 8px;">
 <style>
   * { box-sizing: border-box; }
   .wrap { font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif; color: #23271F; }
   .phone { max-width: 430px; margin: 0 auto; height: 660px; display: flex; flex-direction: column; background: #FAF7F1; border: 1px solid #cfc8b4; border-radius: 18px; overflow: hidden; color: #23271F; }
-  .serif { font-family: "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; }
-  header { padding: 16px 16px 0; border-bottom: 1px solid #23271F; flex: none; }
+  header { padding: 16px 16px 0; flex: none; }
   .hwrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 10px; border-bottom: 3px double #23271F; }
   .brand h1 { font-family: "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; font-weight: 800; font-size: 22px; margin: 0; letter-spacing: .06em; color: #0B3D2E; }
   .brand .sub { font-size: 10.5px; color: #646A58; margin-top: 3px; letter-spacing: .14em; }
   .hdate { text-align: right; font-family: "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; font-size: 14px; line-height: 1.6; }
   .hdate .upd { font-family: "Noto Sans JP",sans-serif; font-size: 10.5px; color: #646A58; letter-spacing: .05em; }
-  .tabs { display: flex; gap: 2px; overflow-x: auto; padding: 0 2px; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { border: 0; background: none; color: #646A58; padding: 11px 11px 9px; font-size: 13.5px; white-space: nowrap; cursor: pointer; font-family: inherit; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .tab.on { color: #0B3D2E; font-weight: 700; border-bottom: 2px solid #0B3D2E; }
   main { flex: 1; overflow-y: auto; padding: 14px 14px 30px; }
   .mocknote { background: #FBF4DC; border: 1px solid #E7D48F; color: #6D5B12; border-radius: 10px; padding: 9px 13px; font-size: 12px; margin-bottom: 14px; line-height: 1.6; }
   h2.sec { font-family: "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; font-weight: 800; font-size: 17px; margin: 20px 0 12px; display: flex; align-items: center; gap: 10px; color: #0B3D2E; letter-spacing: .04em; }
   h2.sec:before { content: ""; width: 22px; height: 1px; background: #A8862A; display: inline-block; }
   h2.sec:first-child { margin-top: 2px; }
   .card { background: #fff; border: 1px solid #E5DFD0; border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(35,39,31,.05); }
-  .card.top { border-left: 4px solid #B3402A; }
   .meta { display: flex; gap: 8px; align-items: center; font-size: 11px; color: #646A58; margin-bottom: 6px; flex-wrap: wrap; letter-spacing: .03em; }
   .tag { font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EDF1EA; color: #0B3D2E; border: 1px solid #D8DFD2; font-size: 11px; }
   .tag.watch { background: #FBF4DC; color: #8A6D1F; border-color: #E7D48F; }
@@ -68,10 +62,11 @@
   .bub { max-width: 78%; border-radius: 14px; padding: 9px 12px; font-size: 13.5px; line-height: 1.6; margin-bottom: 8px; }
   .bubL { background: #fff; border: 1px solid #E5DFD0; }
   .bubR { background: #DCEBDD; margin-left: auto; }
-  .morerow { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #E5DFD0; border-radius: 16px; padding: 15px 16px; margin-bottom: 9px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(35,39,31,.05); }
-  .stat { display: flex; justify-content: space-between; font-size: 13.5px; padding: 8px 0; border-top: 1px solid #EFEAE0; }
-  .stat:first-of-type { border-top: none; }
-  footer { text-align: center; font-size: 11px; color: #646A58; padding: 4px 0 10px; flex: none; }
+  .morerow { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #E5DFD0; border-radius: 16px; padding: 15px 16px; margin-bottom: 9px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(35,39,31,.05); width: 100%; font-family: inherit; color: inherit; text-align: left; }
+  .bottomnav { display: flex; background: rgba(255,255,255,.97); border-top: 1px solid #E5DFD0; padding: 6px 4px 8px; flex: none; }
+  .btab { flex: 1; background: none; border: 0; text-align: center; padding: 4px 0 2px; font-size: 10.5px; color: #646A58; cursor: pointer; font-family: inherit; }
+  .btab svg { display: block; margin: 0 auto 2px; }
+  .btab.on { color: #0B3D2E; font-weight: 700; }
 </style>
 <div class="wrap">
   <div class="phone">
@@ -80,12 +75,11 @@
         <div class="brand"><h1>Riboku</h1><div class="sub">MANUFACTURING NEWS</div></div>
         <div class="hdate"><div>2026.12.30</div><div class="upd">サンプル表示</div></div>
       </div>
-      <nav class="tabs" id="tabs"></nav>
     </header>
     <main id="main"></main>
-    <footer>Riboku — 道具さん専用</footer>
+    <nav class="bottomnav" id="bnav"></nav>
   </div>
-  <p class="note" style="text-align:center; margin-top:8px;">ナビ再編プロトタイプ v2（現行Ribokuの見た目に準拠）／ 中身はすべて架空のサンプルデータです</p>
+  <p class="note" style="text-align:center; margin-top:8px;">ナビ再編プロトタイプ v3（下部タブ版）／ 中身はすべて架空のサンプルデータです</p>
 </div>
 <script>if(!window.hatchWidget){window.hatchWidget={_s:null,getState:function(d){if(!this._s){this._s=JSON.parse(JSON.stringify(d));}return this._s;},setState:function(s){this._s=s;}};}</script><script>
   var S = window.hatchWidget.getState({ main: 'news', newsSub: 'morning', reqSub: 'ranking', blogFilter: 'all', view: 'main', theme: 0, aiAll: false });
@@ -113,14 +107,20 @@
     { mk: 'Meta', text: 'オープンウェイトの新モデルを公開' },
     { mk: 'Mistral', text: '小型モデルの新版を発表' }
   ];
-  var TABS = [['news', 'ニュース'], ['blog', 'ブログ'], ['req', '要望'], ['comp', '競合'], ['chat', 'チャット'], ['more', 'その他']];
-
-  function renderTabs() {
+  function ico(p) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
+  var BTABS = [
+    ['news', 'ニュース', ico('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/>')],
+    ['req', '要望', ico('<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.2 6.2 0 0 0-3.6 11.3c.7.5 1.1 1.3 1.2 2.2h4.8c.1-.9.5-1.7 1.2-2.2A6.2 6.2 0 0 0 12 2.5z"/>')],
+    ['comp', '競合', ico('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>')],
+    ['chat', 'チャット', ico('<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>')],
+    ['more', 'その他', ico('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')]
+  ];
+  function renderNav() {
     var h = '';
-    for (var i = 0; i < TABS.length; i++) { h += '<button class="tab' + (S.main === TABS[i][0] && S.view !== 'ops' ? ' on' : '') + '" data-tab="' + TABS[i][0] + '">' + TABS[i][1] + '</button>'; }
-    var el = document.getElementById('tabs'); el.innerHTML = h;
-    var bs = el.querySelectorAll('[data-tab]');
-    for (var j = 0; j < bs.length; j++) { bs[j].addEventListener('click', function () { S.main = this.getAttribute('data-tab'); S.view = 'main'; save(); render(); }); }
+    for (var i = 0; i < BTABS.length; i++) { h += '<button class="btab' + (S.main === BTABS[i][0] ? ' on' : '') + '" data-bt="' + BTABS[i][0] + '">' + BTABS[i][2] + BTABS[i][1] + '</button>'; }
+    var el = document.getElementById('bnav'); el.innerHTML = h;
+    var bs = el.querySelectorAll('[data-bt]');
+    for (var j = 0; j < bs.length; j++) { bs[j].addEventListener('click', function () { S.main = this.getAttribute('data-bt'); S.view = 'main'; save(); render(); }); }
   }
   function usubs(pairs, cur, attr) {
     var h = '<div class="usubs">';
@@ -149,19 +149,14 @@
     if (at) { at.addEventListener('click', function () { S.aiAll = !S.aiAll; save(); render(); }); }
     var bk = document.getElementById('backBtn');
     if (bk) { bk.addEventListener('click', function () { S.view = 'main'; S.main = 'req'; S.reqSub = 'ranking'; save(); render(); }); }
-    var mo = document.getElementById('goOps');
-    if (mo) { mo.addEventListener('click', function () { S.view = 'ops'; save(); render(); }); }
-    var bm = document.getElementById('backMore');
-    if (bm) { bm.addEventListener('click', function () { S.view = 'main'; S.main = 'more'; save(); render(); }); }
     var f1 = document.getElementById('fakeBtn1'), f2 = document.getElementById('fakeBtn2');
     function fake() { var n = document.getElementById('fakeNote'); if (n) { n.textContent = 'プロトタイプなのでボタンは動きません。本番ではここから要件定義書の生成依頼が出ます。'; } }
     if (f1) { f1.addEventListener('click', fake); }
     if (f2) { f2.addEventListener('click', fake); }
   }
-
   function newsHTML() {
-    var h = '<div class="mocknote">ナビ再編プロトタイプです。中身はサンプルデータで、本番の表示とは別物です。</div>';
-    h += usubs([['morning', '朝刊'], ['evening', '夕刊'], ['kizuki', '気づき']], S.newsSub, 'nsub');
+    var h = '<div class="mocknote">ナビ再編プロトタイプ（下部タブ版）です。中身はサンプルデータで、本番の表示とは別物です。</div>';
+    h += usubs([['morning', '朝刊'], ['evening', '夕刊'], ['blog', 'ブログ'], ['kizuki', '気づき']], S.newsSub, 'nsub');
     if (S.newsSub === 'morning' || S.newsSub === 'evening') {
       var isM = S.newsSub === 'morning';
       h += '<h2 class="sec">' + (isM ? '朝刊' : '夕刊') + '</h2>';
@@ -170,6 +165,11 @@
       h += '<h2 class="sec">新着ポスト</h2><div class="feed">';
       for (var i = 0; i < XPOSTS.length; i++) { h += xcard(XPOSTS[i]); }
       h += '</div>';
+    } else if (S.newsSub === 'blog') {
+      h += '<h2 class="sec">ブログ</h2>';
+      h += usubs([['all', 'すべて'], ['x', 'X'], ['blog', 'ブログ']], S.blogFilter, 'bf');
+      if (S.blogFilter !== 'x') { for (var a = 0; a < ESSAYS.length; a++) { h += '<div class="card"><div class="meta"><span class="tag watch">ブログ</span>' + ESSAYS[a].a + '</div><p class="title">' + ESSAYS[a].t + '</p><p class="sum">' + ESSAYS[a].s + '</p></div>'; } }
+      if (S.blogFilter !== 'blog') { h += '<div class="feed">'; for (var b = 0; b < XPOSTS.length; b++) { h += xcard(XPOSTS[b]); } h += '</div>'; }
     } else {
       var n = S.aiAll ? AINEWS.length : 3;
       h += '<h2 class="sec">気づき</h2>';
@@ -179,13 +179,6 @@
       h += '<div class="card"><p class="title">図面AIの「検図」機能が各社で前面に</p><p class="sum">今週の投稿では、検索よりも検図・照合を打ち出す製品が増えている。ズメーンの訴求との重なりを見ておきたい。</p></div>';
       h += '<div class="card"><p class="title">見積の自動化は「たたき台」需要が中心</p><p class="sum">要望ランキングでも見積の自動作成が上位。完全自動ではなく下書き需要が強い。</p></div>';
     }
-    return h;
-  }
-  function blogHTML() {
-    var h = '<h2 class="sec">ブログ</h2>';
-    h += usubs([['all', 'すべて'], ['x', 'X'], ['blog', 'ブログ']], S.blogFilter, 'bf');
-    if (S.blogFilter !== 'x') { for (var a = 0; a < ESSAYS.length; a++) { h += '<div class="card"><div class="meta"><span class="tag watch">ブログ</span>' + ESSAYS[a].a + '</div><p class="title">' + ESSAYS[a].t + '</p><p class="sum">' + ESSAYS[a].s + '</p></div>'; } }
-    if (S.blogFilter !== 'blog') { h += '<div class="feed">'; for (var b = 0; b < XPOSTS.length; b++) { h += xcard(XPOSTS[b]); } h += '</div>'; }
     return h;
   }
   function reqHTML() {
@@ -225,20 +218,19 @@
   function moreHTML() {
     var rows = ['保存', '要望（追加機能）', '解約集計', '開発者コメント', '保守担当からの依頼', 'askAI', '設定'];
     var h = '<h2 class="sec">その他</h2>';
-    for (var i = 0; i < rows.length; i++) { h += '<div class="morerow"><span>' + rows[i] + '</span><span>›</span></div>'; }
-    h += '<p class="note">今の「その他」にある競合と連絡チャットがタブに昇格した分、ここは9項目から7項目に減ります。消える機能はありません。</p>';
+    for (var i = 0; i < rows.length; i++) { h += '<button class="morerow"><span>' + rows[i] + '</span><span>›</span></button>'; }
+    h += '<p class="note">今の「その他」にある競合と連絡チャットが下部タブに昇格した分、ここは9項目から7項目に減ります。消える機能はありません。</p>';
     return h;
   }
   function render() {
-    renderTabs();
+    renderNav();
     var m = document.getElementById('main');
     var h = '';
-    if (S.view === 'ops' || (S.main === 'more')) { h = moreHTML(); }
-    else if (S.main === 'news') { h = newsHTML(); }
-    else if (S.main === 'blog') { h = blogHTML(); }
+    if (S.main === 'news') { h = newsHTML(); }
     else if (S.main === 'req') { h = reqHTML(); }
     else if (S.main === 'comp') { h = compHTML(); }
-    else { h = chatHTML(); }
+    else if (S.main === 'chat') { h = chatHTML(); }
+    else { h = moreHTML(); }
     m.innerHTML = h; m.scrollTop = 0;
     bindCommon(m);
   }
