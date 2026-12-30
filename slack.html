@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riboku proto Slack</title>
+<title>Riboku ナビ再編プロトタイプ（決定版）</title>
 </head>
 <body style="margin:0;background:#e9e3d3;padding:18px 8px;">
 <style>
@@ -163,7 +163,6 @@
       var isM = S.newsSub === 'morning';
       h += '<h2 class="sec">' + (isM ? '朝刊' : '夕刊') + '</h2>';
       h += '<div class="card"><div class="meta"><span class="tag">ブリーフィング</span>12月30日（水）</div><p class="title">' + (isM ? '今日の要点' : '今日のまとめ') + '</p><p class="sum">・製造業向けの図面AIで新しいプレイヤーの動きが続いている<br>・AI基盤モデルの公式発表が今週は多め<br>・競合の料金ページに小さな変更あり</p></div>';
-      h += reqMini();
       h += '<h2 class="sec">新着ポスト</h2><div class="feed">';
       for (var i = 0; i < XPOSTS.length; i++) { h += xcard(XPOSTS[i]); }
       h += '</div>';

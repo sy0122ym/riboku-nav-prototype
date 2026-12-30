@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riboku proto Comp</title>
+<title>Riboku ナビ再編プロトタイプ（決定版）</title>
 </head>
 <body style="margin:0;background:#e9e3d3;padding:18px 8px;">
 <style>
@@ -79,10 +79,10 @@
     <main id="main"></main>
     <nav class="bottomnav" id="bnav"></nav>
   </div>
-  <p class="note" style="text-align:center; margin-top:8px;">ナビ再編プロトタイプ v3（競合あり版）／ 中身はすべて架空のサンプルデータです</p>
+  <p class="note" style="text-align:center; margin-top:8px;">ナビ再編プロトタイプ v4（Slackあり版）／ 中身はすべて架空のサンプルデータです</p>
 </div>
 <script>if(!window.hatchWidget){window.hatchWidget={_s:null,getState:function(d){if(!this._s){this._s=JSON.parse(JSON.stringify(d));}return this._s;},setState:function(s){this._s=s;}};}</script><script>
-  var S = window.hatchWidget.getState({ main: 'news', newsSub: 'morning', reqSub: 'ranking', blogFilter: 'all', view: 'main', theme: 0, aiAll: false });
+  var S = window.hatchWidget.getState({ main: 'news', newsSub: 'morning', reqSub: 'ranking', slackSub: 'digest', blogFilter: 'all', view: 'main', theme: 0, aiAll: false });
   function save() { window.hatchWidget.setState(S); }
 
   var THEMES = [
@@ -111,7 +111,7 @@
   var BTABS = [
     ['news', 'ニュース', ico('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/>')],
     ['req', '要望', ico('<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.2 6.2 0 0 0-3.6 11.3c.7.5 1.1 1.3 1.2 2.2h4.8c.1-.9.5-1.7 1.2-2.2A6.2 6.2 0 0 0 12 2.5z"/>')],
-    ['comp', '競合', ico('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>')],
+    ['slack', 'Slack', ico('<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/>')],
     ['chat', 'チャット', ico('<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>')],
     ['more', 'その他', ico('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')]
   ];
@@ -143,6 +143,8 @@
     for (var a = 0; a < ns.length; a++) { ns[a].addEventListener('click', function () { S.newsSub = this.getAttribute('data-nsub'); save(); render(); }); }
     var rs = root.querySelectorAll('[data-rsub]');
     for (var b = 0; b < rs.length; b++) { rs[b].addEventListener('click', function () { S.reqSub = this.getAttribute('data-rsub'); S.view = 'main'; save(); render(); }); }
+    var ss = root.querySelectorAll('[data-ssub]');
+    for (var e = 0; e < ss.length; e++) { ss[e].addEventListener('click', function () { S.slackSub = this.getAttribute('data-ssub'); save(); render(); }); }
     var fs = root.querySelectorAll('[data-bf]');
     for (var c = 0; c < fs.length; c++) { fs[c].addEventListener('click', function () { S.blogFilter = this.getAttribute('data-bf'); save(); render(); }); }
     var at = document.getElementById('aiToggle');
@@ -155,13 +157,12 @@
     if (f2) { f2.addEventListener('click', fake); }
   }
   function newsHTML() {
-    var h = '<div class="mocknote">ナビ再編プロトタイプ（競合あり版）です。中身はサンプルデータで、本番の表示とは別物です。</div>';
+    var h = '<div class="mocknote">ナビ再編プロトタイプ（Slackあり版）です。中身はサンプルデータで、本番の表示とは別物です。</div>';
     h += usubs([['morning', '朝刊'], ['evening', '夕刊'], ['blog', 'ブログ'], ['kizuki', '気づき']], S.newsSub, 'nsub');
     if (S.newsSub === 'morning' || S.newsSub === 'evening') {
       var isM = S.newsSub === 'morning';
       h += '<h2 class="sec">' + (isM ? '朝刊' : '夕刊') + '</h2>';
       h += '<div class="card"><div class="meta"><span class="tag">ブリーフィング</span>12月30日（水）</div><p class="title">' + (isM ? '今日の要点' : '今日のまとめ') + '</p><p class="sum">・製造業向けの図面AIで新しいプレイヤーの動きが続いている<br>・AI基盤モデルの公式発表が今週は多め<br>・競合の料金ページに小さな変更あり</p></div>';
-      h += reqMini();
       h += '<h2 class="sec">新着ポスト</h2><div class="feed">';
       for (var i = 0; i < XPOSTS.length; i++) { h += xcard(XPOSTS[i]); }
       h += '</div>';
@@ -194,7 +195,7 @@
       return h;
     }
     h += '<h2 class="sec">要望</h2>';
-    h += usubs([['ranking', 'ランキング'], ['unreplied', '未返信'], ['digest', 'ダイジェスト']], S.reqSub, 'rsub');
+    h += '';
     if (S.reqSub === 'ranking') {
       for (var r = 0; r < THEMES.length; r++) { h += '<div class="rankrow" data-theme="' + r + '"><div class="rankno">' + (r + 1) + '</div><div class="t">' + THEMES[r].t + '<div class="d">' + THEMES[r].d + '</div></div><div class="rankcount"><b>' + THEMES[r].c + '</b><small>件</small></div></div>'; }
       h += '<p class="note">テーマをタップすると詳細（要約と具体的な要望）が出ます。</p>';
@@ -203,6 +204,17 @@
       h += '<div class="card"><div class="meta">面談調整 ・ 3日前</div><p class="title">日程調整の返信待ち（サンプル）</p><p class="sum">候補日への回答待ち。内容はプロトタイプ用の架空データ。</p></div>';
     } else {
       h += '<div class="card"><div class="meta">12月29日分</div><p class="title">昨日の動き</p><p class="sum">・新しい要望テーマは2件<br>・「図面検索の精度向上」に投稿が3件増えた<br>・対応が終わったものは1件</p></div>';
+    }
+    return h;
+  }
+  function slackHTML() {
+    var h = '<h2 class="sec">Slack</h2>';
+    h += usubs([['digest', 'ダイジェスト'], ['unreplied', '未返信']], S.slackSub, 'ssub');
+    if (S.slackSub === 'digest') {
+      h += '<div class="card"><div class="meta">12月29日分</div><p class="title">昨日の動き</p><p class="sum">・新しい要望テーマは2件<br>・「図面検索の精度向上」に投稿が3件増えた<br>・対応が終わったものは1件</p></div>';
+    } else {
+      h += '<div class="card"><div class="meta">開発チャンネル ・ 2日前</div><p class="title">エラー報告への返信待ち（サンプル）</p><p class="sum">特定の条件で保存に失敗する、という報告。担当からの返信がまだない状態。</p></div>';
+      h += '<div class="card"><div class="meta">面談調整 ・ 3日前</div><p class="title">日程調整の返信待ち（サンプル）</p><p class="sum">候補日への回答待ち。内容はプロトタイプ用の架空データ。</p></div>';
     }
     return h;
   }
@@ -216,10 +228,10 @@
     return '<h2 class="sec">チャット</h2><div class="bub bubL">おはようございます。昨日の要望ランキング、見ました？</div><div class="bub bubR">見たよ。検索の精度向上が1位なのは納得</div><div class="bub bubL">要件定義書ができたら共有しますね</div><p class="note">チャット画面は現行のままのイメージです（架空の会話）。</p>';
   }
   function moreHTML() {
-    var rows = ['保存', '要望（追加機能）', '解約集計', '開発者コメント', '保守担当からの依頼', 'askAI', '設定'];
+    var rows = ['保存', '競合', '要望（追加機能）', '解約集計', '開発者コメント', '保守担当からの依頼', 'askAI', '設定'];
     var h = '<h2 class="sec">その他</h2>';
     for (var i = 0; i < rows.length; i++) { h += '<button class="morerow"><span>' + rows[i] + '</span><span>›</span></button>'; }
-    h += '<p class="note">今の「その他」にある競合と連絡チャットが下部タブに昇格した分、ここは9項目から7項目に減ります。消える機能はありません。</p>';
+    h += '<p class="note">この案では競合は「その他」の中に残ります（連絡チャットだけが下部タブに昇格）。消える機能はありません。</p>';
     return h;
   }
   function render() {
@@ -228,7 +240,7 @@
     var h = '';
     if (S.main === 'news') { h = newsHTML(); }
     else if (S.main === 'req') { h = reqHTML(); }
-    else if (S.main === 'comp') { h = compHTML(); }
+    else if (S.main === 'slack') { h = slackHTML(); }
     else if (S.main === 'chat') { h = chatHTML(); }
     else { h = moreHTML(); }
     m.innerHTML = h; m.scrollTop = 0;
