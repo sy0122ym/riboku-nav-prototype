@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riboku ナビ再編プロトタイプ（下部タブ版）</title>
+<title>Riboku proto Comp</title>
 </head>
 <body style="margin:0;background:#e9e3d3;padding:18px 8px;">
 <style>
@@ -79,7 +79,7 @@
     <main id="main"></main>
     <nav class="bottomnav" id="bnav"></nav>
   </div>
-  <p class="note" style="text-align:center; margin-top:8px;">ナビ再編プロトタイプ v3（下部タブ版）／ 中身はすべて架空のサンプルデータです</p>
+  <p class="note" style="text-align:center; margin-top:8px;">ナビ再編プロトタイプ v3（競合あり版）／ 中身はすべて架空のサンプルデータです</p>
 </div>
 <script>if(!window.hatchWidget){window.hatchWidget={_s:null,getState:function(d){if(!this._s){this._s=JSON.parse(JSON.stringify(d));}return this._s;},setState:function(s){this._s=s;}};}</script><script>
   var S = window.hatchWidget.getState({ main: 'news', newsSub: 'morning', reqSub: 'ranking', blogFilter: 'all', view: 'main', theme: 0, aiAll: false });
@@ -155,7 +155,7 @@
     if (f2) { f2.addEventListener('click', fake); }
   }
   function newsHTML() {
-    var h = '<div class="mocknote">ナビ再編プロトタイプ（下部タブ版）です。中身はサンプルデータで、本番の表示とは別物です。</div>';
+    var h = '<div class="mocknote">ナビ再編プロトタイプ（競合あり版）です。中身はサンプルデータで、本番の表示とは別物です。</div>';
     h += usubs([['morning', '朝刊'], ['evening', '夕刊'], ['blog', 'ブログ'], ['kizuki', '気づき']], S.newsSub, 'nsub');
     if (S.newsSub === 'morning' || S.newsSub === 'evening') {
       var isM = S.newsSub === 'morning';

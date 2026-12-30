@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riboku proto Slack</title>
+</head>
+<body style="margin:0;background:#e9e3d3;padding:18px 8px;">
+<style>
+  * { box-sizing: border-box; }
+  .wrap { font-family: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif; color: #23271F; }
+  .phone { max-width: 430px; margin: 0 auto; height: 660px; display: flex; flex-direction: column; background: #FAF7F1; border: 1px solid #cfc8b4; border-radius: 18px; overflow: hidden; color: #23271F; }
+  header { padding: 16px 16px 0; flex: none; }
+  .hwrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 10px; border-bottom: 3px double #23271F; }
+  .brand h1 { font-family: "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; font-weight: 800; font-size: 22px; margin: 0; letter-spacing: .06em; color: #0B3D2E; }
+  .brand .sub { font-size: 10.5px; color: #646A58; margin-top: 3px; letter-spacing: .14em; }
+  .hdate { text-align: right; font-family: "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; font-size: 14px; line-height: 1.6; }
+  .hdate .upd { font-family: "Noto Sans JP",sans-serif; font-size: 10.5px; color: #646A58; letter-spacing: .05em; }
+  main { flex: 1; overflow-y: auto; padding: 14px 14px 30px; }
+  .mocknote { background: #FBF4DC; border: 1px solid #E7D48F; color: #6D5B12; border-radius: 10px; padding: 9px 13px; font-size: 12px; margin-bottom: 14px; line-height: 1.6; }
+  h2.sec { font-family: "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif; font-weight: 800; font-size: 17px; margin: 20px 0 12px; display: flex; align-items: center; gap: 10px; color: #0B3D2E; letter-spacing: .04em; }
+  h2.sec:before { content: ""; width: 22px; height: 1px; background: #A8862A; display: inline-block; }
+  h2.sec:first-child { margin-top: 2px; }
+  .card { background: #fff; border: 1px solid #E5DFD0; border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(35,39,31,.05); }
+  .meta { display: flex; gap: 8px; align-items: center; font-size: 11px; color: #646A58; margin-bottom: 6px; flex-wrap: wrap; letter-spacing: .03em; }
+  .tag { font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EDF1EA; color: #0B3D2E; border: 1px solid #D8DFD2; font-size: 11px; }
+  .tag.watch { background: #FBF4DC; color: #8A6D1F; border-color: #E7D48F; }
+  .title { font-size: 15.5px; font-weight: 700; line-height: 1.55; margin: 0 0 5px; }
+  .sum { font-size: 13.5px; color: #3E443B; line-height: 1.75; margin: 0; }
+  .usubs { display: flex; gap: 6px; margin: 2px 0 12px; flex-wrap: wrap; }
+  .usub { font-family: inherit; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid #D8D2C4; background: transparent; color: inherit; cursor: pointer; }
+  .usub.on { background: #0B3D2E; color: #FFF; border-color: #0B3D2E; }
+  .feed { background: #fff; border-top: 1px solid #E7E4DA; border-bottom: 1px solid #E7E4DA; margin: 0 -14px 12px; }
+  .xcard { display: flex; gap: 11px; background: #fff; padding: 13px 16px; border-bottom: 1px solid #EFF0EA; }
+  .feed .xcard:last-child { border-bottom: 0; }
+  .xava { width: 42px; height: 42px; border-radius: 50%; background: #0B3D2E; color: #fff; font-family: "Shippori Mincho",serif; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; font-size: 17px; }
+  .xbody { flex: 1; min-width: 0; }
+  .xname { font-weight: 700; font-size: 14px; }
+  .xmeta { color: #536471; font-size: 12.5px; }
+  .xtext { font-size: 14.5px; line-height: 1.6; margin: 3px 0 4px; color: #0F1419; }
+  .reqmini { border: 1px solid #0B3D2E; border-radius: 16px; background: #fff; padding: 13px 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(35,39,31,.05); }
+  .reqrow { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid #EFEAE0; font-size: 13.5px; cursor: pointer; }
+  .reqrow:first-of-type { border-top: none; }
+  .reqrow .cnt { color: #0B3D2E; font-weight: 800; font-size: 12.5px; white-space: nowrap; margin-left: 8px; }
+  .golink { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: #33608C; cursor: pointer; }
+  .rankrow { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #E5DFD0; border-radius: 16px; padding: 13px 15px; margin-bottom: 9px; box-shadow: 0 1px 3px rgba(35,39,31,.05); cursor: pointer; }
+  .rankno { font-family: "Shippori Mincho",serif; font-size: 19px; font-weight: 800; color: #0B3D2E; width: 24px; text-align: center; flex: none; }
+  .rankrow .t { flex: 1; font-size: 14.5px; font-weight: 700; line-height: 1.45; }
+  .rankrow .d { font-size: 11px; color: #646A58; font-weight: 400; margin-top: 2px; }
+  .rankcount { text-align: right; color: #0B3D2E; }
+  .rankcount b { font-size: 16px; font-weight: 800; }
+  .rankcount small { font-size: 10.5px; color: #646A58; }
+  .aiframe { border: 1.5px solid #0B3D2E; border-radius: 16px; background: #fff; padding: 14px 16px; margin-bottom: 10px; }
+  .airow { padding: 7px 0; border-top: 1px solid #EFEAE0; font-size: 13.5px; line-height: 1.55; }
+  .airow:first-of-type { border-top: none; }
+  .airow .mk { font-weight: 700; color: #0B3D2E; }
+  .btn { display: block; width: 100%; text-align: center; border-radius: 10px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 9px; font-family: inherit; }
+  .btnp { background: #0B3D2E; color: #fff; border: 0; }
+  .btns { background: #fff; color: #0B3D2E; border: 1.5px solid #0B3D2E; }
+  .note { font-size: 12px; color: #646A58; line-height: 1.7; }
+  .back { font-size: 13px; font-weight: 700; color: #33608C; cursor: pointer; margin-bottom: 10px; display: inline-block; }
+  .bub { max-width: 78%; border-radius: 14px; padding: 9px 12px; font-size: 13.5px; line-height: 1.6; margin-bottom: 8px; }
+  .bubL { background: #fff; border: 1px solid #E5DFD0; }
+  .bubR { background: #DCEBDD; margin-left: auto; }
+  .morerow { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #E5DFD0; border-radius: 16px; padding: 15px 16px; margin-bottom: 9px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(35,39,31,.05); width: 100%; font-family: inherit; color: inherit; text-align: left; }
+  .bottomnav { display: flex; background: rgba(255,255,255,.97); border-top: 1px solid #E5DFD0; padding: 6px 4px 8px; flex: none; }
+  .btab { flex: 1; background: none; border: 0; text-align: center; padding: 4px 0 2px; font-size: 10.5px; color: #646A58; cursor: pointer; font-family: inherit; }
+  .btab svg { display: block; margin: 0 auto 2px; }
+  .btab.on { color: #0B3D2E; font-weight: 700; }
+</style>
+<div class="wrap">
+  <div class="phone">
+    <header>
+      <div class="hwrap">
+        <div class="brand"><h1>Riboku</h1><div class="sub">MANUFACTURING NEWS</div></div>
+        <div class="hdate"><div>2026.12.30</div><div class="upd">サンプル表示</div></div>
+      </div>
+    </header>
+    <main id="main"></main>
+    <nav class="bottomnav" id="bnav"></nav>
+  </div>
+  <p class="note" style="text-align:center; margin-top:8px;">ナビ再編プロトタイプ v4（Slackあり版）／ 中身はすべて架空のサンプルデータです</p>
+</div>
+<script>if(!window.hatchWidget){window.hatchWidget={_s:null,getState:function(d){if(!this._s){this._s=JSON.parse(JSON.stringify(d));}return this._s;},setState:function(s){this._s=s;}};}</script><script>
+  var S = window.hatchWidget.getState({ main: 'news', newsSub: 'morning', reqSub: 'ranking', slackSub: 'digest', blogFilter: 'all', view: 'main', theme: 0, aiAll: false });
+  function save() { window.hatchWidget.setState(S); }
+
+  var THEMES = [
+    { t: '図面検索の精度向上', c: '12', d: '前回より +3', sum: '似た図面がうまく見つからない、という声が集まっているテーマ。検索のヒット率と並び順の改善が中心。', items: ['キーワードで検索しても目的の図面が出てこない', '似た形状なのに検索結果に入ってこない', '検索結果の並び順を新しい順以外でも変えたい'] },
+    { t: '見積書の自動作成', c: '9', d: '前回より +1', sum: '図面から見積書の下書きを自動で作りたい、というテーマ。単価の参照方法が論点。', items: ['図面の情報から見積のたたき台を作りたい', '過去の見積を参照して単価を入れたい', '見積の形式を会社ごとに変えたい'] },
+    { t: 'スマホでの図面確認', c: '7', d: '前回と同じ', sum: '現場でスマホから図面を見たい、というテーマ。表示の大きさと読み込み速度の改善が中心。', items: ['スマホだと図面が小さくて文字が読めない', '現場の電波が弱いと開くのが遅い', 'ピンチで拡大したとき画質が落ちる'] },
+    { t: '図面のバージョン管理', c: '6', d: '前回より +2', sum: '改訂された図面の版を間違えないようにしたい、というテーマ。最新版の明示が中心。', items: ['古い版の図面を使ってしまったことがある', '改訂履歴を一覧で見たい', '版が変わったら通知がほしい'] },
+    { t: '一括ダウンロード', c: '5', d: '前回より -1', sum: '複数の図面をまとめてダウンロードしたい、というテーマ。', items: ['案件ごとに図面一式をまとめたい', 'ダウンロードに時間がかかりすぎる'] }
+  ];
+  var XPOSTS = [
+    { ini: '製', name: 'サンプル製造アカウント', meta: '@sample_mfg ・ 2時間前', text: '図面管理をクラウドに移したら、探す時間が目に見えて減った。現場のタブレット対応が次の一手。' },
+    { ini: 'D', name: 'サンプルDXアカウント', meta: '@sample_dx ・ 5時間前', text: '中小製造業のDX、最初の一歩は「紙をなくす」より「探す時間を減らす」が効くという話を聞いて納得。' }
+  ];
+  var ESSAYS = [
+    { t: '製造業のデジタル化はどこから始めるか', a: 'サンプル著者A', s: '現場の負担を増やさずに始める順序を、実例から整理したエッセイ。' },
+    { t: '図面は会社の記憶である', a: 'サンプル著者B', s: '過去図面の蓄積が見積と設計の速さを決める、という視点の読みもの。' }
+  ];
+  var AINEWS = [
+    { mk: 'OpenAI', text: '新しい推論モデルを発表' },
+    { mk: 'Google', text: 'Gemini のアップデートを公開' },
+    { mk: 'Anthropic', text: 'Claude の新機能を発表' },
+    { mk: 'Meta', text: 'オープンウェイトの新モデルを公開' },
+    { mk: 'Mistral', text: '小型モデルの新版を発表' }
+  ];
+  function ico(p) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
+  var BTABS = [
+    ['news', 'ニュース', ico('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/>')],
+    ['req', '要望', ico('<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.2 6.2 0 0 0-3.6 11.3c.7.5 1.1 1.3 1.2 2.2h4.8c.1-.9.5-1.7 1.2-2.2A6.2 6.2 0 0 0 12 2.5z"/>')],
+    ['slack', 'Slack', ico('<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/>')],
+    ['chat', 'チャット', ico('<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>')],
+    ['more', 'その他', ico('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')]
+  ];
+  function renderNav() {
+    var h = '';
+    for (var i = 0; i < BTABS.length; i++) { h += '<button class="btab' + (S.main === BTABS[i][0] ? ' on' : '') + '" data-bt="' + BTABS[i][0] + '">' + BTABS[i][2] + BTABS[i][1] + '</button>'; }
+    var el = document.getElementById('bnav'); el.innerHTML = h;
+    var bs = el.querySelectorAll('[data-bt]');
+    for (var j = 0; j < bs.length; j++) { bs[j].addEventListener('click', function () { S.main = this.getAttribute('data-bt'); S.view = 'main'; save(); render(); }); }
+  }
+  function usubs(pairs, cur, attr) {
+    var h = '<div class="usubs">';
+    for (var i = 0; i < pairs.length; i++) { h += '<button class="usub' + (cur === pairs[i][0] ? ' on' : '') + '" data-' + attr + '="' + pairs[i][0] + '">' + pairs[i][1] + '</button>'; }
+    return h + '</div>';
+  }
+  function xcard(p) { return '<div class="xcard"><div class="xava">' + p.ini + '</div><div class="xbody"><div><span class="xname">' + p.name + '</span> <span class="xmeta">' + p.meta + '</span></div><div class="xtext">' + p.text + '</div></div></div>'; }
+  function reqMini() {
+    var h = '<div class="reqmini"><div class="meta"><span class="tag">要望</span>今の注目要望</div>';
+    for (var i = 0; i < 3; i++) { h += '<div class="reqrow" data-theme="' + i + '"><span>' + (i + 1) + '位　' + THEMES[i].t + '</span><span class="cnt">' + THEMES[i].c + '件</span></div>'; }
+    h += '<span class="golink" id="goRanking">ランキングをすべて見る →</span></div>';
+    return h;
+  }
+  function bindCommon(root) {
+    var els = root.querySelectorAll('[data-theme]');
+    for (var i = 0; i < els.length; i++) { els[i].addEventListener('click', function () { S.theme = parseInt(this.getAttribute('data-theme'), 10); S.main = 'req'; S.view = 'theme'; save(); render(); }); }
+    var g = document.getElementById('goRanking');
+    if (g) { g.addEventListener('click', function () { S.main = 'req'; S.reqSub = 'ranking'; S.view = 'main'; save(); render(); }); }
+    var ns = root.querySelectorAll('[data-nsub]');
+    for (var a = 0; a < ns.length; a++) { ns[a].addEventListener('click', function () { S.newsSub = this.getAttribute('data-nsub'); save(); render(); }); }
+    var rs = root.querySelectorAll('[data-rsub]');
+    for (var b = 0; b < rs.length; b++) { rs[b].addEventListener('click', function () { S.reqSub = this.getAttribute('data-rsub'); S.view = 'main'; save(); render(); }); }
+    var ss = root.querySelectorAll('[data-ssub]');
+    for (var e = 0; e < ss.length; e++) { ss[e].addEventListener('click', function () { S.slackSub = this.getAttribute('data-ssub'); save(); render(); }); }
+    var fs = root.querySelectorAll('[data-bf]');
+    for (var c = 0; c < fs.length; c++) { fs[c].addEventListener('click', function () { S.blogFilter = this.getAttribute('data-bf'); save(); render(); }); }
+    var at = document.getElementById('aiToggle');
+    if (at) { at.addEventListener('click', function () { S.aiAll = !S.aiAll; save(); render(); }); }
+    var bk = document.getElementById('backBtn');
+    if (bk) { bk.addEventListener('click', function () { S.view = 'main'; S.main = 'req'; S.reqSub = 'ranking'; save(); render(); }); }
+    var f1 = document.getElementById('fakeBtn1'), f2 = document.getElementById('fakeBtn2');
+    function fake() { var n = document.getElementById('fakeNote'); if (n) { n.textContent = 'プロトタイプなのでボタンは動きません。本番ではここから要件定義書の生成依頼が出ます。'; } }
+    if (f1) { f1.addEventListener('click', fake); }
+    if (f2) { f2.addEventListener('click', fake); }
+  }
+  function newsHTML() {
+    var h = '<div class="mocknote">ナビ再編プロトタイプ（Slackあり版）です。中身はサンプルデータで、本番の表示とは別物です。</div>';
+    h += usubs([['morning', '朝刊'], ['evening', '夕刊'], ['blog', 'ブログ'], ['kizuki', '気づき']], S.newsSub, 'nsub');
+    if (S.newsSub === 'morning' || S.newsSub === 'evening') {
+      var isM = S.newsSub === 'morning';
+      h += '<h2 class="sec">' + (isM ? '朝刊' : '夕刊') + '</h2>';
+      h += '<div class="card"><div class="meta"><span class="tag">ブリーフィング</span>12月30日（水）</div><p class="title">' + (isM ? '今日の要点' : '今日のまとめ') + '</p><p class="sum">・製造業向けの図面AIで新しいプレイヤーの動きが続いている<br>・AI基盤モデルの公式発表が今週は多め<br>・競合の料金ページに小さな変更あり</p></div>';
+      h += reqMini();
+      h += '<h2 class="sec">新着ポスト</h2><div class="feed">';
+      for (var i = 0; i < XPOSTS.length; i++) { h += xcard(XPOSTS[i]); }
+      h += '</div>';
+    } else if (S.newsSub === 'blog') {
+      h += '<h2 class="sec">ブログ</h2>';
+      h += usubs([['all', 'すべて'], ['x', 'X'], ['blog', 'ブログ']], S.blogFilter, 'bf');
+      if (S.blogFilter !== 'x') { for (var a = 0; a < ESSAYS.length; a++) { h += '<div class="card"><div class="meta"><span class="tag watch">ブログ</span>' + ESSAYS[a].a + '</div><p class="title">' + ESSAYS[a].t + '</p><p class="sum">' + ESSAYS[a].s + '</p></div>'; } }
+      if (S.blogFilter !== 'blog') { h += '<div class="feed">'; for (var b = 0; b < XPOSTS.length; b++) { h += xcard(XPOSTS[b]); } h += '</div>'; }
+    } else {
+      var n = S.aiAll ? AINEWS.length : 3;
+      h += '<h2 class="sec">気づき</h2>';
+      h += '<div class="aiframe"><div class="meta"><span class="tag watch">AIの進化</span>公式発表 ' + AINEWS.length + '件</div>';
+      for (var c = 0; c < n; c++) { h += '<div class="airow"><span class="mk">' + AINEWS[c].mk + '</span>：' + AINEWS[c].text + '</div>'; }
+      h += '<span class="golink" id="aiToggle">' + (S.aiAll ? '閉じる' : 'すべて見る →') + '</span></div>';
+      h += '<div class="card"><p class="title">図面AIの「検図」機能が各社で前面に</p><p class="sum">今週の投稿では、検索よりも検図・照合を打ち出す製品が増えている。ズメーンの訴求との重なりを見ておきたい。</p></div>';
+      h += '<div class="card"><p class="title">見積の自動化は「たたき台」需要が中心</p><p class="sum">要望ランキングでも見積の自動作成が上位。完全自動ではなく下書き需要が強い。</p></div>';
+    }
+    return h;
+  }
+  function reqHTML() {
+    var h = '';
+    if (S.view === 'theme') {
+      var th = THEMES[S.theme];
+      h += '<span class="back" id="backBtn">← ランキングに戻る</span>';
+      h += '<div class="card"><div class="meta"><span class="tag">要望テーマ</span>' + th.c + '件 ・ ' + th.d + '</div><p class="title">' + th.t + '</p><p class="sum">' + th.sum + '</p></div>';
+      h += '<h2 class="sec">具体的な要望</h2><div class="card">';
+      for (var i = 0; i < th.items.length; i++) { h += '<p class="sum" style="padding:7px 0; border-top:1px solid #EFEAE0;">・' + th.items[i] + '</p>'; }
+      h += '</div>';
+      h += '<button class="btn btnp" id="fakeBtn1">この方向性で依頼する</button><button class="btn btns" id="fakeBtn2">モックを作る</button><p class="note" style="margin-top:8px;" id="fakeNote"></p>';
+      return h;
+    }
+    h += '<h2 class="sec">要望</h2>';
+    h += '';
+    if (S.reqSub === 'ranking') {
+      for (var r = 0; r < THEMES.length; r++) { h += '<div class="rankrow" data-theme="' + r + '"><div class="rankno">' + (r + 1) + '</div><div class="t">' + THEMES[r].t + '<div class="d">' + THEMES[r].d + '</div></div><div class="rankcount"><b>' + THEMES[r].c + '</b><small>件</small></div></div>'; }
+      h += '<p class="note">テーマをタップすると詳細（要約と具体的な要望）が出ます。</p>';
+    } else if (S.reqSub === 'unreplied') {
+      h += '<div class="card"><div class="meta">開発チャンネル ・ 2日前</div><p class="title">エラー報告への返信待ち（サンプル）</p><p class="sum">特定の条件で保存に失敗する、という報告。担当からの返信がまだない状態。</p></div>';
+      h += '<div class="card"><div class="meta">面談調整 ・ 3日前</div><p class="title">日程調整の返信待ち（サンプル）</p><p class="sum">候補日への回答待ち。内容はプロトタイプ用の架空データ。</p></div>';
+    } else {
+      h += '<div class="card"><div class="meta">12月29日分</div><p class="title">昨日の動き</p><p class="sum">・新しい要望テーマは2件<br>・「図面検索の精度向上」に投稿が3件増えた<br>・対応が終わったものは1件</p></div>';
+    }
+    return h;
+  }
+  function slackHTML() {
+    var h = '<h2 class="sec">Slack</h2>';
+    h += usubs([['digest', 'ダイジェスト'], ['unreplied', '未返信']], S.slackSub, 'ssub');
+    if (S.slackSub === 'digest') {
+      h += '<div class="card"><div class="meta">12月29日分</div><p class="title">昨日の動き</p><p class="sum">・新しい要望テーマは2件<br>・「図面検索の精度向上」に投稿が3件増えた<br>・対応が終わったものは1件</p></div>';
+    } else {
+      h += '<div class="card"><div class="meta">開発チャンネル ・ 2日前</div><p class="title">エラー報告への返信待ち（サンプル）</p><p class="sum">特定の条件で保存に失敗する、という報告。担当からの返信がまだない状態。</p></div>';
+      h += '<div class="card"><div class="meta">面談調整 ・ 3日前</div><p class="title">日程調整の返信待ち（サンプル）</p><p class="sum">候補日への回答待ち。内容はプロトタイプ用の架空データ。</p></div>';
+    }
+    return h;
+  }
+  function compHTML() {
+    var rows = [['サンプル図面AI-A', '料金ページを更新'], ['サンプル図面AI-B', '検図機能を発表'], ['サンプル見積AI-C', '導入事例を追加'], ['サンプル図面管理-D', '変化なし']];
+    var h = '<h2 class="sec">競合</h2>';
+    for (var i = 0; i < rows.length; i++) { h += '<div class="card"><p class="title">' + rows[i][0] + '</p><p class="sum">' + rows[i][1] + '</p></div>'; }
+    return h;
+  }
+  function chatHTML() {
+    return '<h2 class="sec">チャット</h2><div class="bub bubL">おはようございます。昨日の要望ランキング、見ました？</div><div class="bub bubR">見たよ。検索の精度向上が1位なのは納得</div><div class="bub bubL">要件定義書ができたら共有しますね</div><p class="note">チャット画面は現行のままのイメージです（架空の会話）。</p>';
+  }
+  function moreHTML() {
+    var rows = ['保存', '競合', '要望（追加機能）', '解約集計', '開発者コメント', '保守担当からの依頼', 'askAI', '設定'];
+    var h = '<h2 class="sec">その他</h2>';
+    for (var i = 0; i < rows.length; i++) { h += '<button class="morerow"><span>' + rows[i] + '</span><span>›</span></button>'; }
+    h += '<p class="note">この案では競合は「その他」の中に残ります（連絡チャットだけが下部タブに昇格）。消える機能はありません。</p>';
+    return h;
+  }
+  function render() {
+    renderNav();
+    var m = document.getElementById('main');
+    var h = '';
+    if (S.main === 'news') { h = newsHTML(); }
+    else if (S.main === 'req') { h = reqHTML(); }
+    else if (S.main === 'slack') { h = slackHTML(); }
+    else if (S.main === 'chat') { h = chatHTML(); }
+    else { h = moreHTML(); }
+    m.innerHTML = h; m.scrollTop = 0;
+    bindCommon(m);
+  }
+  render();
+</script>
+
+</body>
+</html>
